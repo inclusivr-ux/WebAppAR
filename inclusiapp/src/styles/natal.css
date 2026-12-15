@@ -1,0 +1,165 @@
+/* ===========================================================================
+   Natal em Signária 2026 — enfeites sobre a tela inicial do app
+   Só aparece com a classe "natal" no <html> (src/natal.js põe a classe entre
+   as datas de NATAL em src/config.js). Tudo parado; os enfeites não recebem toque.
+   Imagens: assets/img/natal/ (as mesmas do site da InclusiVR).
+   =========================================================================== */
+.natal-luzes, .natal-flocos, .natal-faixa, .natal-enf { display: none; }
+
+/* luzinhas penduradas no alto da tela inicial: fio branco e bolinhas verdes, amarelas e vermelhas */
+.natal .natal-luzes {
+  display: block; position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 44px; pointer-events: none;
+  background: url("../../assets/img/natal/luzes-fio.svg") repeat-x 0 0 / 320px 44px;
+}
+.natal .natal-luzes > i { position: absolute; inset: 0; background-repeat: repeat-x; background-size: 320px 44px; animation: natal-pisca 2.6s ease-in-out infinite; }
+.natal .natal-luzes > i:nth-child(1) { background-image: url("../../assets/img/natal/luzes-a.svg"); }
+.natal .natal-luzes > i:nth-child(2) { background-image: url("../../assets/img/natal/luzes-b.svg"); animation-delay: -.9s; }
+.natal .natal-luzes > i:nth-child(3) { background-image: url("../../assets/img/natal/luzes-c.svg"); animation-delay: -1.8s; }
+
+/* neve caindo na janela da cena */
+.natal .natal-flocos {
+  display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .7;
+  background-image:
+    radial-gradient(circle, #fff 1.6px, transparent 2.2px),
+    radial-gradient(circle, #fff 2.6px, transparent 3.3px),
+    radial-gradient(circle, #fff 1px, transparent 1.6px);
+  background-size: 110px 130px, 190px 160px, 80px 95px;
+  background-position: 10px 20px, 70px 90px, 40px 60px;
+}
+
+/* faixa "Natal em Signária" (azul escuro com bordas em azul claro) no alto da cena, logo abaixo do fio de luzinhas */
+.natal .natal-faixa {
+  display: flex; align-items: center; justify-content: center; gap: 9px; position: absolute; z-index: 3; left: 0; right: 0; top: 19px; padding: 4px 8px 3px; pointer-events: none;
+  background: #d22027; border-block: 3px solid #fff; box-shadow: 0 3px 0 #0004, 0 0 0 1px var(--signaria-contorno);
+  color: #fff; text-shadow: 0 1.5px 0 #0006; font-family: var(--font-signaria); font-weight: 900; font-size: min(15px, 5.1cqw); letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; white-space: nowrap;
+}
+/* um lacinho verde antes e outro depois do texto */
+.natal .natal-faixa::before, .natal .natal-faixa::after {
+  content: ""; flex: none; width: 1.7em; aspect-ratio: 82 / 62; background: url("../../assets/img/natal/laco-verde.svg") center / contain no-repeat;
+}
+
+/* fundo de Natal: a mesma floresta desfocada, com luzinhas e neve (tools/gerar-fundo-natal.py) */
+.natal .screen--claro, .natal .loading { background-image: url("../../assets/img/natal/fundo-natal.webp"); }
+@media (min-aspect-ratio: 4/3) { .natal .screen--claro { background-image: url("../../assets/img/natal/fundo-natal-largo.webp"); } }
+
+/* a janela da cena fica quadrada (como a ilustração); o resto do quadro é o de sempre */
+.natal .menu__janela { container-type: inline-size; width: auto; max-width: 100%; align-self: center; aspect-ratio: 1; border-radius: 22px; }
+
+/* LIVRO e JOGOS: só o fio de luzinhas de Natal em volta, como a faixa da loja (sem moldura colorida). Fio escuro desenhado no fundo e bolinhas
+   em dois grupos (::before e ::after) que pulsam devagar, em tempos diferentes; quem pede menos movimento no sistema vê as luzes acesas e paradas.
+   As imagens das luzes são as da loja (luzes-faixa-*.svg). */
+.natal .porta {
+  --luz: 11px; overflow: visible; border: var(--luz) solid transparent; border-radius: 24px; box-shadow: none;
+  background:
+    linear-gradient(#0a2e12, #0a2e12) 0 4.7px / 100% 1.2px no-repeat,
+    linear-gradient(#0a2e12, #0a2e12) 0 calc(100% - 5.9px) / 100% 1.2px no-repeat,
+    linear-gradient(#0a2e12, #0a2e12) 4.7px 0 / 1.2px 100% no-repeat,
+    linear-gradient(#0a2e12, #0a2e12) calc(100% - 5.9px) 0 / 1.2px 100% no-repeat;
+}
+/* o contorno escuro passa para o cartão de dentro */
+.natal .porta__arte { height: clamp(54px, 14dvh, 190px); border: 3px solid var(--signaria-contorno); border-bottom: 0; border-radius: 10px 10px 0 0; }
+.natal .porta__rotulo { border: 3px solid var(--signaria-contorno); border-radius: 0 0 10px 10px; }
+.natal .porta::before, .natal .porta::after {
+  content: ""; position: absolute; inset: calc(-1 * var(--luz)); z-index: 2; border-radius: 24px; pointer-events: none; animation: natal-pisca 2.6s ease-in-out infinite;
+}
+.natal .porta::before {
+  background:
+    url("../../assets/img/natal/luzes-faixa-a-h.svg") repeat-x 0 0 / 36px 11px,
+    url("../../assets/img/natal/luzes-faixa-a-h.svg") repeat-x 0 100% / 36px 11px,
+    url("../../assets/img/natal/luzes-faixa-a-v.svg") repeat-y 0 0 / 11px 36px,
+    url("../../assets/img/natal/luzes-faixa-a-v.svg") repeat-y 100% 0 / 11px 36px;
+}
+.natal .porta::after {
+  animation-delay: -1.3s;
+  background:
+    url("../../assets/img/natal/luzes-faixa-b-h.svg") repeat-x 0 0 / 36px 11px,
+    url("../../assets/img/natal/luzes-faixa-b-h.svg") repeat-x 0 100% / 36px 11px,
+    url("../../assets/img/natal/luzes-faixa-b-v.svg") repeat-y 0 0 / 11px 36px,
+    url("../../assets/img/natal/luzes-faixa-b-v.svg") repeat-y 100% 0 / 11px 36px;
+}
+@keyframes natal-pisca { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .natal .porta::before, .natal .porta::after, .natal .natal-luzes > i { animation: none; } }
+/* a placa desce: as pontas das cordas ficam penduradas na borda do quadro, não dentro da ilustração */
+/* placa um pouco menor (a cena ganha o espaço e desce) e as cordas continuam penduradas no quadro: a margem acompanha a largura da placa */
+.natal .menu { --placa: min(240px, 62vw, 25dvh); }
+.natal .menu__logo { width: var(--placa); }
+.natal .menu__logo-wrap { margin-top: calc(-0.165 * var(--placa)); }
+@media (orientation: landscape) and (max-height: 520px) {
+  .natal .menu { --placa: min(220px, 26vw, 34dvh); }
+}
+
+/* enfeites nos personagens (posição em % da ilustração quadrada; imagens do site) */
+.natal .natal-enf { display: block; position: absolute; z-index: 2; pointer-events: none; background-size: 100% 100%; background-repeat: no-repeat; filter: drop-shadow(0 1px 1px #0005); }
+/* a Maga Aia: o gorro de Papai Noel do bloco inicial do site */
+.natal .natal-enf--aia { left: 74.6%; top: 60.6%; width: 14%; aspect-ratio: 220 / 235; transform: rotate(-7deg); background-image: url("../../assets/img/natal/gorro-desenho.svg"); }
+/* o Seu Zé: azevinho na fita do chapéu */
+.natal .natal-enf--ze { left: 19.2%; top: 50.8%; width: 9%; aspect-ratio: 120 / 80; transform: rotate(-9deg); background-image: url("../../assets/img/natal/azevinho.svg"); }
+/* o elefante: tiara de rena */
+.natal .natal-enf--elefante { left: 38.8%; top: 32.5%; width: 15.5%; aspect-ratio: 240 / 156; transform: rotate(-4deg); background-image: url("../../assets/img/natal/chifres.svg"); }
+/* o urso: cachecol */
+.natal .natal-enf--urso { left: 89.5%; top: 59.3%; width: 11%; aspect-ratio: 1; transform: rotate(-4deg); background-image: url("../../assets/img/natal/cachecol.svg"); }
+/* a onça: bolinha pendurada na ponta do rabo */
+.natal .natal-enf--onca { left: 69.9%; top: 51.2%; width: 4.4%; aspect-ratio: 44 / 84; background-image: url("../../assets/img/natal/pend-bola-1.svg"); }
+/* a iguana: laço vermelho no pescoço */
+.natal .natal-enf--iguana { left: 7.8%; top: 87%; width: 4.8%; aspect-ratio: 82 / 62; transform: rotate(-8deg); background-image: url("../../assets/img/natal/laco-vermelho.svg"); }
+
+/* botões de baixo da tela inicial (NÃO TEM O LIVRO?, NOSSO SITE, TELA CHEIA e MÚSICA): vermelho de Natal com borda branca */
+.natal .menu__links .sg-btn, .natal .menu__instalar { --sg-fundo: #d22027; --sg-traco: #fff; --sg-tinta: #fff; color: #fff; filter: drop-shadow(0 3px 0 #0004); }
+.natal .menu__links .sg-btn:active, .natal .menu__instalar:active { filter: drop-shadow(0 1px 0 #0004) brightness(.93); }
+.natal .menu__controle { background: #d22027; border-color: #fff; color: #fff; box-shadow: 0 3px 0 #0004; }
+.natal .menu__controle[aria-pressed="false"] { background: #7d1a20; }
+.natal .menu__controle:focus-visible, .natal .menu__links .sg-btn:focus-visible { outline-color: #fff; }
+
+/* etiquetas LIVRO e JOGOS: verde de Natal com letras brancas */
+.natal .porta__rotulo { --sg-fundo: #17692a; --sg-tinta: #fff; background: #17692a; color: #fff; }
+.natal .porta__rotulo .ico { color: #fff; }
+
+/* neve caindo no fundo das telas claras e da de carregamento (por trás dos cartões e dos textos): três camadas de flocos (tools/gerar-neve-natal.py) que deslizam para baixo
+   em ritmos diferentes (cada uma anda exatamente a altura do seu tile, então o laço não tem emenda) e balançam de leve para os lados */
+.natal .screen--claro { isolation: isolate; }
+.natal .screen--claro::after, .natal .loading::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: url("../../assets/img/natal/neve-cai-1.svg"), url("../../assets/img/natal/neve-cai-2.svg"), url("../../assets/img/natal/neve-cai-3.svg");
+  background-size: 260px 440px, 200px 320px, 140px 220px;
+  background-repeat: repeat;
+  animation: natal-cai 22s linear infinite, natal-balanco 7s ease-in-out infinite alternate;
+}
+@keyframes natal-cai {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 0 440px, 0 320px, 0 220px; }
+}
+@keyframes natal-balanco { from { transform: translateX(-8px); } to { transform: translateX(8px); } }
+@media (prefers-reduced-motion: reduce) { .natal .screen--claro::after, .natal .loading::after { animation: none; } }
+
+/* tela de JOGOS: botões de navegação (voltar e o título) em vermelho com contorno branco; os cards dos jogos em verde com contorno branco */
+.natal .screen--sala .sg-redondo { background: #d22027; border-color: #fff; color: #fff; box-shadow: 0 3px 0 #0004; }
+.natal .screen--sala .sg-redondo:focus-visible, .natal .screen--sala .jogo:focus-visible { outline-color: #fff; }
+.natal .screen--sala .sg-cartela--chip { --sg-fundo: #d22027; --sg-traco: #fff; --sg-tinta: #fff; color: #fff; filter: drop-shadow(0 3px 0 #0004); }
+.natal .screen--sala .jogo { background: #17692a; border-color: #fff; color: #fff; box-shadow: 0 5px 0 #0004; }
+.natal .screen--sala .jogo:active { box-shadow: 0 2px 0 #0004; }
+.natal .screen--sala .jogo__arte { border-color: #fff; }
+.natal .screen--sala .jogo__ir { background: #d22027; border-color: #fff; fill: #fff; }
+
+/* telas de introdução do LIVRO e dos três jogos: o mesmo esquema da tela de JOGOS.
+   Vermelho com contorno branco: voltar, títulos, rótulos, dicas e botões. Verde com contorno e letras brancas: os cartões de texto, os passos e os avisos. */
+.natal .screen--intro .sg-redondo { background: #d22027; border-color: #fff; color: #fff; box-shadow: 0 3px 0 #0004; }
+.natal .screen--intro .topo .sg-cartela--chip, .natal .screen--intro .intro__secao-titulo, .natal .screen--intro .demo__rotulo, .natal .screen--intro .sg-cartela--rosa,
+.natal .screen--intro .acoes .sg-btn { --sg-fundo: #d22027; --sg-traco: #fff; --sg-tinta: #fff; color: #fff; }
+.natal .screen--intro .topo .sg-cartela--chip, .natal .screen--intro .acoes .sg-btn { filter: drop-shadow(0 3px 0 #0004); }
+.natal .screen--intro .acoes .sg-btn:active { filter: drop-shadow(0 1px 0 #0004) brightness(.93); }
+.natal .screen--intro .intro__ola, .natal .screen--intro .intro__texto { --sg-fundo: #17692a; --sg-traco: #fff; --sg-tinta: #fff; color: #fff; }
+.natal .screen--intro .sg-ficha { background: #17692a; border-color: #fff; color: #fff; }
+.natal .screen--intro .passo { background: #17692a; border-color: #fff; color: #fff; }
+.natal .screen--intro .passo__ico, .natal .screen--intro .sg-retrato, .natal .screen--intro .paginas__img, .natal .screen--intro .dupla__imagem,
+.natal .screen--intro .demo__arte--ok .ico, .natal .screen--intro .demo__arte--video .ico, .natal .screen--intro .demo__arte--mao .ico { border-color: #fff; }
+.natal .screen--intro .demo { background: #17692a; border-color: #fff; color: #fff; }
+.natal .screen--intro .demo__passo + .demo__passo::before { border-color: #fff; }
+/* textos soltos sobre o fundo azul: brancos, com uma sombrinha para ler bem por cima da neve */
+.natal .screen--intro .intro__nota, .natal .screen--intro .paginas__nome, .natal .screen--intro .paginas__grupo { color: #fff; text-shadow: 0 1px 3px #000a, 0 0 8px #0007; }
+.natal .screen--intro :focus-visible { outline-color: #fff; }
+/* os ícones dentro das bolinhas claras dos passos continuam escuros */
+.natal .screen--intro .passo__ico { color: var(--signaria-contorno); }
+
+/* botão de teste da câmera do livro (aparece só no Natal): no alto, à direita, logo abaixo da plaquinha (longe do animal e do LIBRAS) */
+.botao-natal-teste { position: absolute; top: calc(120px + var(--safe-top)); right: 12px; z-index: 3; min-height: 46px; padding: 6px 12px; font-size: 14px; gap: 6px; }
+.botao-natal-teste .ico { width: 22px; height: 22px; }

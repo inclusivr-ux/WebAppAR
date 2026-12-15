@@ -18,6 +18,7 @@
  */
 import * as THREE from '../lib/three.js';
 import { download } from '../lib/download.js';
+import { enfeitarAnimal } from './natalAnimais.js';
 
 const loader = new THREE.GLTFLoader();
 loader.setMeshoptDecoder(THREE.MeshoptDecoder);
@@ -236,5 +237,8 @@ export class AnimalModel {
 /** Cria uma instância nova de um animal (cada chamada = um animal a mais na cena). */
 export async function createAnimal(animal, { url = animal.model } = {}) {
   const gltf = await loadGLTF(url);
-  return new AnimalModel(gltf, animal);
+  const modelo = new AnimalModel(gltf, animal);
+  // Natal (src/natal.js põe a classe só no período): enfeites 3D nos ossos do animal
+  if (document.documentElement.classList.contains('natal')) enfeitarAnimal(modelo);
+  return modelo;
 }
