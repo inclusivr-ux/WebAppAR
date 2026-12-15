@@ -20,8 +20,10 @@ import { toast } from './ui/notifications.js';
 import { setupMusic } from './ui/music.js';
 import { prefetchTargets } from './ar/targets.js';
 import { ZOO } from './zoo/zooConfig.js';
+import { ligarNatal } from './natal.js';
 
 const params = new URLSearchParams(location.search);
+ligarNatal(); /* Natal em Signária: só entre as datas de NATAL (src/config.js) */
 const $ = (selector) => document.querySelector(selector);
 const screens = {
   menu: $('[data-screen="menu"]'),

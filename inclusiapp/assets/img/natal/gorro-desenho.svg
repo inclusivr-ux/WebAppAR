@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 70 880 940" width="880" height="940" fill="none">
+  <!-- corpo vermelho com a ponta caída -->
+  <path d="M185 282C196 205 216 152 248 126C335 90 480 80 585 96C745 118 862 202 906 332C926 400 921 482 902 566C888 650 872 740 852 822C836 800 822 760 814 702C806 640 802 600 792 570L784 540L400 380L165 340Z" fill="#ff3125" stroke="#1b1b1b" stroke-width="12" stroke-linejoin="round"/>
+  <!-- luz no topo -->
+  <path d="M290 150C380 108 520 106 640 150C690 170 712 214 704 242C610 200 420 196 270 242C258 206 266 172 290 150Z" fill="#ff5a3d" opacity=".75"/>
+  <!-- sombra da dobra e vinco da ponta -->
+  <path d="M700 172C760 205 795 280 800 360" stroke="#1b1b1b" stroke-width="12" stroke-linecap="round"/>
+  <path d="M878 420C884 500 884 570 876 650" stroke="#1b1b1b" stroke-width="9" stroke-linecap="round"/>
+  <path d="M800 360C818 410 818 470 806 540C846 500 892 420 884 330C872 280 840 240 800 220Z" fill="#d81a18" opacity=".55"/>
+  <!-- aba branca -->
+  <path d="M132 522C114 440 114 360 150 306C260 242 520 236 690 300C760 328 800 360 816 402C836 462 826 522 800 572C700 500 552 442 420 436C300 436 200 470 146 524Z" fill="#fbfcff" stroke="#1b1b1b" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M146 524C200 470 300 436 420 436C552 442 700 500 800 572" stroke="#1b1b1b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M226 330C250 300 330 288 410 296C380 322 300 340 240 366Z" fill="#e9edf6"/>
+  <ellipse cx="196" cy="378" rx="22" ry="14" fill="#e9edf6" transform="rotate(30 196 378)"/>
+  <path d="M600 330C650 330 700 352 740 392C700 388 640 372 596 358Z" fill="#e9edf6"/>
+  <!-- pompom -->
+  <path d="M745 872L790 840C830 790 905 782 945 842C985 902 960 992 880 1002C820 1006 790 972 776 932L766 922L780 906L752 906L772 886Z" fill="#fbfcff" stroke="#1b1b1b" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M800 905C820 860 880 850 900 880C870 905 830 912 800 905Z" fill="#e9edf6"/>
+  <path d="M905 970C940 950 952 910 942 880C968 930 950 985 905 970Z" fill="#dde2ee"/>
+</svg>

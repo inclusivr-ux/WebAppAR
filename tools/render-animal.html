@@ -8,7 +8,7 @@
   animal do app (o mesmo .glb e o mesmo carregador do app), com fundo
   transparente, para as imagens de instruções. Nada de IA: é o modelo do
   traço do Igor (repositório inclusivr-animais) renderizado pelo three.js.
-  Parâmetros: ?name=elefante &clip=feliz &t=0.4 &az=35 &el=14 &w=520 &h=440 &zoom=1
+  Parâmetros: ?name=elefante &clip=feliz &t=0.4 &az=35 &el=14 &w=520 &h=440 &zoom=1 &natal=1 (enfeites de Natal)
 -->
 <style>html, body { margin: 0; background: transparent; } canvas { display: block; }</style>
 </head>
@@ -35,6 +35,7 @@ renderer.setClearColor(0x000000, 0);
 renderer.setPixelRatio(1);
 renderer.setSize(W, H);
 
+if (q.get('natal') === '1') document.documentElement.classList.add('natal'); // enfeites de Natal (src/ar/natalAnimais.js)
 const animal = ANIMALS.find((a) => a.id === name);
 const model = await createAnimal(animal, { url: `../inclusiapp/${animal.model}` });
 model.shadow.visible = q.get('sombra') === '1';
@@ -42,7 +43,7 @@ if (clip) {
   model.mixer.stopAllAction();
   model.mixer.clipAction(model.clips.get(clip)).play();
 }
-model.mixer.update(time || 0.001);
+model.update(time || 0.001);
 const scene = new THREE.Scene();
 scene.add(model.root);
 // enquadra o animal inteiro (a maior medida do .glb = 1)

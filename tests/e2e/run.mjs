@@ -217,6 +217,37 @@ async function openBook(page) {
   await page.waitForFunction(() => window.__app.book.session?.running, null, { timeout: 120000 });
 }
 
+/* ================================================================ livro: botão de teste do Natal */
+async function testBookNatalTeste() {
+  // com ?campanha=previa o Natal vale em qualquer data (o teste não depende do relógio)
+  const page = await newPage();
+  await page.goto(`${BASE}&campanha=previa#/livro`);
+  await page.waitForSelector('[data-screen="book-intro"].is-active');
+  await page.click('[data-action="start-book"]');
+  await page.waitForFunction(() => window.__app.book.session?.running, null, { timeout: 120000 });
+  check('livro Natal: o botão VER OS ANIMAIS aparece (e a câmera está sem página)', await page.isVisible('[data-action="natal-teste"]') && await page.isVisible('[data-scan]'));
+  const vivo = (alvo) => page.waitForFunction((t) => ['entering', 'living'].includes((window.__app.book.ready.get(t) || [])[0]?.state), alvo, { timeout: 60000 });
+  await page.click('[data-action="natal-teste"]');
+  await vivo(0);
+  const a = await page.evaluate(() => ({ modo: window.__app.book.frames.get(0).mode, chip: document.querySelector('[data-chip-name]').textContent, enfeites: window.__app.book.ready.get(0)[0].model.materials.length > 2 }));
+  check('livro Natal: o 1º toque traz a abelha no palco, enfeitada, sem precisar da página', a.modo === 'stage' && a.chip === 'Abelha' && a.enfeites, JSON.stringify(a));
+  await page.click('[data-action="natal-teste"]');
+  await vivo(1);
+  const b = await page.evaluate(() => ({ modo: window.__app.book.frames.get(1).mode, chip: document.querySelector('[data-chip-name]').textContent }));
+  check('livro Natal: o 2º toque chama o elefante no lugar da abelha', b.modo === 'stage' && b.chip === 'Elefante', JSON.stringify(b));
+  await page.waitForTimeout(1500);
+  await shot(page, 'livro-natal-teste');
+  noErrors(page, 'livro Natal');
+  await page.context().close();
+
+  // fora do Natal o botão não existe para a criança
+  const sem = await newPage();
+  await openBook(sem);
+  const natal = await sem.evaluate(() => document.documentElement.classList.contains('natal'));
+  check('livro: fora do Natal o botão de teste fica escondido', natal || await sem.isHidden('[data-action="natal-teste"]'));
+  await sem.context().close();
+}
+
 async function testBook() {
   const page = await newPage();
   await openBook(page);
@@ -324,6 +355,8 @@ async function testBook() {
   await page.evaluate((u) => __fakeCam.show(u), frame('paginas', 1, 'inclinada'));
   await page.waitForFunction(() => window.__app.book.frames.get(1).mode === 'page', null, { timeout: 30000 }).catch(() => {});
   await page.waitForTimeout(900);
+  // a viagem de volta é por tempo de quadros: num computador mais lento ela termina um pouco depois
+  await page.waitForFunction(() => !window.__app.book.frames.get(1).follower.gliding, null, { timeout: 4000 }).catch(() => {});
   check('livro: a página volta e o animal volta para ela (liso, sem pular)', await page.evaluate(() => {
     const b = window.__app.book;
     const f = b.frames.get(1);
@@ -439,7 +472,8 @@ async function testZoo() {
   });
   check('zoo: os 5 animais e as 5 letras juntos (cartas em várias posições)', dez.n === 10, await quem());
   check('zoo: com os 10, o reconhecimento das cartas para (o celular só desenha)', dez.rastreio === false, JSON.stringify(dez));
-  check('zoo: os 10 cabem num celular comum (≤ 130 mil triângulos, ≤ 40 chamadas)', dez.tri <= 130000 && dez.chamadas <= 40, JSON.stringify(dez));
+  // 40 + até 3 malhas de enfeite por animal no Natal (a de baixo vale também fora do Natal: ≈30)
+  check('zoo: os 10 cabem num celular comum (≤ 130 mil triângulos, ≤ 50 chamadas)', dez.tri <= 130000 && dez.chamadas <= 50, JSON.stringify(dez));
   await page.evaluate((u) => __fakeCam.show(u), zoo('mesa'));
   await page.waitForTimeout(8000);
   // cada um com o seu espaço, pela tela inteira (pedido da equipe, 11/11/2026: "todos estão muito amontoados")
@@ -662,6 +696,8 @@ async function testLandscape() {
 try {
   if (!only || only === 'telas') await testScreens();
   if (!only || only === 'livro') await testBook();
+  if (!only || only === 'livro') await testBookNatalTeste();
+
   if (!only || only === 'cartas') await testCards();
   if (!only || only === 'zoo') await testZoo();
   if (!only || only === 'sinalize') await testSign();

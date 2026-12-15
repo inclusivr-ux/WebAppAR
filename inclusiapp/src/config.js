@@ -240,3 +240,16 @@ export const AR = {
   book: { filterMinCF: 0.001, filterBeta: 1, warmupTolerance: 4, missTolerance: 8 },
   game: { filterMinCF: 0.001, filterBeta: 1000, warmupTolerance: 3, missTolerance: 4 },
 };
+
+/**
+ * NATAL EM SIGNÁRIA (campanha temporária, mesmas datas do site)
+ *
+ * De `inicio` a `fim` (horário de Brasília) o app ganha enfeites de Natal
+ * (src/natal.js e src/styles/natal.css). Fora do período, nada aparece.
+ * Para ver antes ou depois, abra o app com ?campanha=previa no fim do endereço.
+ * Para tirar o Natal de vez: veja o passo a passo em docs/NATAL.md.
+ */
+export const NATAL = {
+  inicio: '2026-12-05T00:00:00-03:00',
+  fim: '2026-12-31T23:59:59-03:00',
+};
