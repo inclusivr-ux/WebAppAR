@@ -223,7 +223,16 @@ async function testBookNatalTeste() {
   const page = await newPage();
   await page.goto(`${BASE}&campanha=previa#/livro`);
   await page.waitForSelector('[data-screen="book-intro"].is-active');
-  await page.click('[data-action="start-book"]');
+  await page.waitForTimeout(400);
+  // o COMEÇAR extra (logo abaixo da ilustração) aparece acima dos passos e abre a câmera
+  const extra = await page.evaluate(() => {
+    const b = document.querySelector('[data-action="start-book-natal"]').getBoundingClientRect();
+    const passos = document.querySelector('.screen--intro.is-active .passos').getBoundingClientRect();
+    const arte = document.querySelector('.screen--intro.is-active .intro__arte').getBoundingClientRect();
+    return { visivel: b.width > 0, entre: b.top >= arte.bottom - 1 && b.bottom <= passos.top + 1 };
+  });
+  check('livro Natal: COMEÇAR extra entre a ilustração e os passos', extra.visivel && extra.entre, JSON.stringify(extra));
+  await page.click('[data-action="start-book-natal"]');
   await page.waitForFunction(() => window.__app.book.session?.running, null, { timeout: 120000 });
   check('livro Natal: o botão VER OS ANIMAIS aparece (e a câmera está sem página)', await page.isVisible('[data-action="natal-teste"]') && await page.isVisible('[data-scan]'));
   const vivo = (alvo) => page.waitForFunction((t) => ['entering', 'living'].includes((window.__app.book.ready.get(t) || [])[0]?.state), alvo, { timeout: 60000 });

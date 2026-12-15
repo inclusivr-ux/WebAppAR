@@ -163,3 +163,15 @@
 /* botão de teste da câmera do livro (aparece só no Natal): no alto, à direita, logo abaixo da plaquinha (longe do animal e do LIBRAS) */
 .botao-natal-teste { position: absolute; top: calc(120px + var(--safe-top)); right: 12px; z-index: 3; min-height: 46px; padding: 6px 12px; font-size: 14px; gap: 6px; }
 .botao-natal-teste .ico { width: 22px; height: 22px; }
+
+/* COMEÇAR extra da tela de instruções do livro: só existe no Natal (fora dele, fica escondido) */
+.botao-comecar-natal { display: none; }
+.natal .botao-comecar-natal { display: flex; }
+.natal .screen--intro .botao-comecar-natal { --sg-fundo: #d22027; --sg-traco: #fff; --sg-tinta: #fff; color: #fff; filter: drop-shadow(0 3px 0 #0004); }
+.natal .screen--intro .botao-comecar-natal:active { filter: drop-shadow(0 1px 0 #0004) brightness(.93); }
+
+/* "Quais páginas têm AR?": a última fila (com menos de 3) fica centralizada, em vez de colada à esquerda */
+.natal .paginas { display: flex; flex-wrap: wrap; justify-content: center; }
+.natal .paginas__item { flex: 0 0 calc((100% - 20px) / 3); }
+.natal .paginas__grupo { flex: 0 0 100%; }
+@media (min-width: 600px) { .natal .paginas__item { flex-basis: calc((100% - 40px) / 5); } }

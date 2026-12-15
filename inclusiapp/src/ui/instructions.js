@@ -40,10 +40,13 @@ function renderPages(list) {
 }
 
 export function setupBookIntro(screen, { start }) {
-  screen.querySelector('[data-action="start-book"]').addEventListener('click', () => {
-    unlockAudio();
-    start();
-  });
+  // COMEÇAR do rodapé e o de Natal, logo abaixo da ilustração (só aparece no Natal, ver natal.css)
+  for (const botao of screen.querySelectorAll('[data-action="start-book"], [data-action="start-book-natal"]')) {
+    botao.addEventListener('click', () => {
+      unlockAudio();
+      start();
+    });
+  }
   renderPages(screen.querySelector('[data-pages]'));
   return {
     enter() {
