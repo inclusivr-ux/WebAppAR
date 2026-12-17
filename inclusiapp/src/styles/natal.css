@@ -160,10 +160,6 @@
 /* os ícones dentro das bolinhas claras dos passos continuam escuros */
 .natal .screen--intro .passo__ico { color: var(--signaria-contorno); }
 
-/* botão de teste da câmera do livro (aparece só no Natal): no alto, à direita, logo abaixo da plaquinha (longe do animal e do LIBRAS) */
-.botao-natal-teste { position: absolute; top: calc(120px + var(--safe-top)); right: 12px; z-index: 3; min-height: 46px; padding: 6px 12px; font-size: 14px; gap: 6px; }
-.botao-natal-teste .ico { width: 22px; height: 22px; }
-
 /* COMEÇAR extra da tela de instruções do livro: só existe no Natal (fora dele, fica escondido) */
 .botao-comecar-natal { display: none; }
 .natal .botao-comecar-natal { display: flex; }
