@@ -217,8 +217,8 @@ async function openBook(page) {
   await page.waitForFunction(() => window.__app.book.session?.running, null, { timeout: 120000 });
 }
 
-/* ================================================================ livro: botão de teste do Natal */
-async function testBookNatalTeste() {
+/* ================================================================ livro: COMEÇAR extra do Natal */
+async function testBookNatalComecar() {
   // com ?campanha=previa o Natal vale em qualquer data (o teste não depende do relógio)
   const page = await newPage();
   await page.goto(`${BASE}&campanha=previa#/livro`);
@@ -234,27 +234,9 @@ async function testBookNatalTeste() {
   check('livro Natal: COMEÇAR extra entre a ilustração e os passos', extra.visivel && extra.entre, JSON.stringify(extra));
   await page.click('[data-action="start-book-natal"]');
   await page.waitForFunction(() => window.__app.book.session?.running, null, { timeout: 120000 });
-  check('livro Natal: o botão VER OS ANIMAIS aparece (e a câmera está sem página)', await page.isVisible('[data-action="natal-teste"]') && await page.isVisible('[data-scan]'));
-  const vivo = (alvo) => page.waitForFunction((t) => ['entering', 'living'].includes((window.__app.book.ready.get(t) || [])[0]?.state), alvo, { timeout: 60000 });
-  await page.click('[data-action="natal-teste"]');
-  await vivo(0);
-  const a = await page.evaluate(() => ({ modo: window.__app.book.frames.get(0).mode, chip: document.querySelector('[data-chip-name]').textContent, enfeites: window.__app.book.ready.get(0)[0].model.materials.length > 2 }));
-  check('livro Natal: o 1º toque traz a abelha no palco, enfeitada, sem precisar da página', a.modo === 'stage' && a.chip === 'Abelha' && a.enfeites, JSON.stringify(a));
-  await page.click('[data-action="natal-teste"]');
-  await vivo(1);
-  const b = await page.evaluate(() => ({ modo: window.__app.book.frames.get(1).mode, chip: document.querySelector('[data-chip-name]').textContent }));
-  check('livro Natal: o 2º toque chama o elefante no lugar da abelha', b.modo === 'stage' && b.chip === 'Elefante', JSON.stringify(b));
-  await page.waitForTimeout(1500);
-  await shot(page, 'livro-natal-teste');
+  check('livro Natal: o COMEÇAR extra abre a câmera', await page.isVisible('[data-scan]'));
   noErrors(page, 'livro Natal');
   await page.context().close();
-
-  // fora do Natal o botão não existe para a criança
-  const sem = await newPage();
-  await openBook(sem);
-  const natal = await sem.evaluate(() => document.documentElement.classList.contains('natal'));
-  check('livro: fora do Natal o botão de teste fica escondido', natal || await sem.isHidden('[data-action="natal-teste"]'));
-  await sem.context().close();
 }
 
 async function testBook() {
@@ -705,7 +687,7 @@ async function testLandscape() {
 try {
   if (!only || only === 'telas') await testScreens();
   if (!only || only === 'livro') await testBook();
-  if (!only || only === 'livro') await testBookNatalTeste();
+  if (!only || only === 'livro') await testBookNatalComecar();
 
   if (!only || only === 'cartas') await testCards();
   if (!only || only === 'zoo') await testZoo();

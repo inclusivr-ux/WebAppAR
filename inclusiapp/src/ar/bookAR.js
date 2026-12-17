@@ -55,14 +55,12 @@ export class BookExperience {
       statusText: q('[data-status-text]'),
       statusBar: q('[data-status-bar]'),
       librasBtn: q('[data-action="libras"]'),
-      testeBtn: q('[data-action="natal-teste"]'),
       tapHint: q('[data-tap-hint]'),
       tapHintText: q('[data-tap-hint-text]'),
       plaque: q('[data-stage-plaque]'),
     };
     this.panel = null;
     this.el.librasBtn.addEventListener('click', () => this._openLibras());
-    this.el.testeBtn.addEventListener('click', () => this._natalTeste());
     this.gestures = new GestureController(this.stageEl, {
       minZoom: STAGE.minZoom,
       maxZoom: STAGE.maxZoom,
@@ -84,9 +82,6 @@ export class BookExperience {
     this._setScan('searching');
     this.el.loading.hidden = true;
     this.el.librasBtn.hidden = true;
-    // Natal: botão para ver os animais sem a página (a classe `natal` só existe no período)
-    this.el.testeBtn.hidden = !document.documentElement.classList.contains('natal');
-    this._teste = -1;
     this.el.tapHint.hidden = true;
     this.el.plaque.hidden = true;
 
@@ -390,18 +385,6 @@ export class BookExperience {
     const f = this.page && this.frames.get(this.page.target);
     if (!f) return 'procurando';
     return f.mode === 'stage' ? 'palco' : 'página';
-  }
-
-  /* ------------------------------------------------------------ teste de Natal */
-  /**
-   * Cada toque chama o próximo animal (13 → 15 → 17 → 19 → 21 → 13...) como se a
-   * página tivesse sido encontrada. Sem a página à vista, ele vai direto para o
-   * palco de brincar (gira com o dedo, aproxima com a pinça) e o animal anterior se despede.
-   */
-  _natalTeste() {
-    if (!this.session?.running) return;
-    this._teste = (this._teste + 1) % BOOK_PAGES.length;
-    this._found(BOOK_PAGES[this._teste].target);
   }
 
   /* ------------------------------------------------------------ LIBRAS */
